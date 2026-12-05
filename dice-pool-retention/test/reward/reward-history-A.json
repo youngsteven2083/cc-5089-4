@@ -1,0 +1,28 @@
+{
+  "schema": "dice-cup-reference-input/v1",
+  "title": "奖励甄别历史 A：锁 d0 后只重掷一次，留存骰在手、剩余重掷 1",
+  "seed": 4706,
+  "diceCount": 5,
+  "maxRerolls": 2,
+  "clockMode": "logical",
+  "players": [
+    { "id": "P1", "name": "玩家一", "color": "#38bdf8" },
+    { "id": "P2", "name": "玩家二", "color": "#fbbf24" }
+  ],
+  "initialPlayerId": "P1",
+  "script": [
+    { "op": "openRoll", "note": "开局 [1,1,1,6,5]" },
+    { "op": "lock", "slot": 0, "player": "P1", "note": "留存 d0=1，作为兑奖门槛" },
+    { "op": "reroll", "note": "重掷 d1..d4 一次，用掉 1/2，剩余重掷 1" },
+    { "op": "readLockedCells" }
+  ],
+  "rewardExpect": {
+    "history": "A",
+    "finalFaces": [1, 3, 5, 1, 4],
+    "lockSlots": ["d0"],
+    "rerollsLeft": 1,
+    "canRedeem": true,
+    "category": "chance",
+    "nextRewardAmount": 7
+  }
+}

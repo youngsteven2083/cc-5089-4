@@ -1,0 +1,33 @@
+{
+  "schema": "dice-pool-recipe/v1",
+  "id": "recipe-twin-face-A",
+  "title": "孪生同面锁位 A：两枚同面 2 中只按身份锁 d0（终面多集合与 B 相同，锁位不同）",
+  "seed": 2,
+  "diceCount": 5,
+  "maxRerolls": 2,
+  "clockMode": "logical",
+  "targetCategory": "threeKind",
+  "script": [
+    { "op": "openRoll", "note": "开局 [2,3,2,5,5]，d0 与 d2 是孪生同面 2" },
+    { "op": "lock", "slot": 0, "player": "P1", "note": "只锁身份 d0；孪生的 d2 不连带锁定" },
+    { "op": "reroll", "note": "重掷 d1、d2、d3、d4" },
+    { "op": "readLockedCells" }
+  ],
+  "constraint": {
+    "lockBitmap": [true, false, false, false, false],
+    "rerollUnlockedSlots": [1, 2, 3, 4],
+    "rerollsConsumable": 1,
+    "usedRerolls": 1
+  },
+  "expect": {
+    "faces": [2, 1, 2, 3, 4],
+    "sortedMultiset": [1, 2, 2, 3, 4],
+    "rerollsLeft": 1,
+    "lockCellFaces": [{ "slotId": "d0", "face": 2 }]
+  },
+  "annotation": {
+    "source": "由可重复使用骰杯 seed=2 真实重放人工标注",
+    "pairWith": "recipe-twin-face-B",
+    "note": "与 B 终面排序后同为 {1,2,2,3,4}，但锁定身份是 d0 而非 d2；只按面值的核验无法区分，必须重放身份"
+  }
+}

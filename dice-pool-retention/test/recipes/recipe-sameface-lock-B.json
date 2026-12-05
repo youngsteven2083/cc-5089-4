@@ -1,0 +1,37 @@
+{
+  "schema": "dice-pool-recipe/v1",
+  "id": "recipe-sameface-lock-B",
+  "title": "同面不同锁位 B：锁两枚同面 5 的 d3、d4（重掷 d0、d1、d2）",
+  "seed": 2,
+  "diceCount": 5,
+  "maxRerolls": 2,
+  "clockMode": "logical",
+  "targetCategory": "fourKind",
+  "script": [
+    { "op": "openRoll" },
+    { "op": "lock", "slot": 3, "player": "P1" },
+    { "op": "lock", "slot": 4, "player": "P1" },
+    { "op": "reroll" },
+    { "op": "reroll", "note": "第二次重掷，预算用尽剩 0 次" },
+    { "op": "readLockedCells" }
+  ],
+  "constraint": {
+    "lockBitmap": [false, false, false, true, true],
+    "rerollUnlockedSlots": [0, 1, 2],
+    "rerollsConsumable": 0,
+    "usedRerolls": 2
+  },
+  "expect": {
+    "faces": [4, 5, 5, 5, 5],
+    "rerollsLeft": 0,
+    "lockCellFaces": [
+      { "slotId": "d3", "face": 5 },
+      { "slotId": "d4", "face": 5 }
+    ]
+  },
+  "annotation": {
+    "source": "由可重复使用骰杯 seed=2 真实重放人工标注",
+    "pairWith": "recipe-sameface-lock-A",
+    "note": "与 A 同一开局 [2,3,2,5,5]；若把 A 的锁位图错绑到本配方，身份重放会立即报锁位身份错绑"
+  }
+}

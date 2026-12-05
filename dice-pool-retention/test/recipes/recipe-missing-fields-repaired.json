@@ -1,0 +1,37 @@
+{
+  "schema": "dice-pool-recipe/v1",
+  "id": "recipe-missing-fields-repaired",
+  "title": "缺字段维护结果：按新说明补齐 constraint/expect 后可通过身份重放核验",
+  "seed": 2,
+  "diceCount": 5,
+  "maxRerolls": 2,
+  "clockMode": "logical",
+  "targetCategory": "threeKind",
+  "script": [
+    { "op": "openRoll", "note": "开局 [2,3,2,5,5]" },
+    { "op": "lock", "slot": 0, "player": "P1" },
+    { "op": "lock", "slot": 2, "player": "P1" },
+    { "op": "reroll", "note": "重掷 d1、d3、d4，用掉 1/2" },
+    { "op": "readLockedCells" }
+  ],
+  "constraint": {
+    "lockBitmap": [true, false, true, false, false],
+    "rerollUnlockedSlots": [1, 3, 4],
+    "rerollsConsumable": 1,
+    "usedRerolls": 1
+  },
+  "expect": {
+    "faces": [2, 1, 2, 2, 3],
+    "rerollsLeft": 1,
+    "lockCellFaces": [
+      { "slotId": "d0", "face": 2 },
+      { "slotId": "d2", "face": 2 }
+    ]
+  },
+  "repair": {
+    "repairedFrom": "recipe-missing-fields.json",
+    "addedFields": ["constraint", "expect", "targetCategory"],
+    "verifiedBy": "identity-replay",
+    "note": "维护流程：缺字段起点先被 validateRecipeShape 拦下，按可重复使用骰杯 seed=2 的真实重放补齐锁位图、重掷建议、可消耗次数与锁骰格人工标注，再跑核查通过。"
+  }
+}

@@ -3,6 +3,7 @@
 
 import { createRecordStore, createLocalStorageAdapter } from '../src/core/project.mjs';
 import { mountCupApp } from './cup-app.js';
+import { mountProbApp } from './prob-app.js';
 
 const layer = document.getElementById('window-layer');
 const toastLayer = document.getElementById('toast-layer');
@@ -71,6 +72,7 @@ const ICON_SVG = {
   cup: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="8.5" cy="13" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="13" r="1.4" fill="currentColor" stroke="none"/><path d="M8 6c0-2.5 8-2.5 8 0"/></svg>',
   records: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="15" y2="15"/></svg>',
   report: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M14.5 16.5l1.5 1.5 3-3.5"/></svg>',
+  prob: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
 };
 
 const APPS = {
@@ -94,6 +96,13 @@ const APPS = {
     width: 860, height: 640,
     icon: ICON_SVG.report,
     mount: mountReportApp,
+  },
+  prob: {
+    title: '概率与配方维护',
+    sub: '穷举概率 · 并列最高分 · 双策略配方核查',
+    width: 920, height: 680,
+    icon: ICON_SVG.prob,
+    mount: mountProbApp,
   },
 };
 

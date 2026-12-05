@@ -7,9 +7,12 @@
   "scripts": {
     "oracle": "python3 -I tools/oracle.py test/reference-input.json test/expected-lock-cells.json && python3 -I tools/oracle.py test/mutation-input.json test/expected-mutation-lock-cells.json && python3 -I tools/oracle.py test/scenario-alllocked.json test/expected-alllocked.json && python3 -I tools/oracle.py test/scenario-undo.json test/expected-undo.json",
     "test": "node scripts/verify.mjs",
-    "assert": "npm run oracle && node test/assertions.mjs",
+    "test:maintenance": "node scripts/verify-maintenance.mjs",
+    "test:all": "node scripts/verify.mjs && node scripts/verify-maintenance.mjs",
+    "assert": "npm run oracle && node test/assertions.mjs && node test/assertions-maintenance.mjs",
     "start": "node scripts/serve.mjs",
-    "ui": "node test/ui-smoke.mjs"
+    "ui": "node test/ui-smoke.mjs",
+    "ui:maintenance": "node test/ui-smoke-maintenance.mjs"
   },
   "license": "MIT",
   "dependencies": {

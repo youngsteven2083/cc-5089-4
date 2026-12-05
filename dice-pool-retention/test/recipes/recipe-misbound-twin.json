@@ -1,0 +1,32 @@
+{
+  "schema": "dice-pool-recipe/v1",
+  "id": "recipe-misbound-twin",
+  "title": "同面错绑样例：脚本锁 d2，却套用锁 d0 的位图与重掷建议（位图漏检、重放必抓）",
+  "seed": 2,
+  "diceCount": 5,
+  "maxRerolls": 2,
+  "clockMode": "logical",
+  "targetCategory": "threeKind",
+  "script": [
+    { "op": "openRoll" },
+    { "op": "lock", "slot": 2, "player": "P1", "note": "真实动作锁的是 d2" },
+    { "op": "reroll" },
+    { "op": "readLockedCells" }
+  ],
+  "constraint": {
+    "lockBitmap": [true, false, false, false, false],
+    "rerollUnlockedSlots": [1, 2, 3, 4],
+    "rerollsConsumable": 1,
+    "usedRerolls": 1
+  },
+  "expect": {
+    "faces": [1, 2, 2, 3, 4],
+    "rerollsLeft": 1,
+    "lockCellFaces": [{ "slotId": "d0", "face": 2 }]
+  },
+  "annotation": {
+    "source": "故意制造的同面错绑：d0 与 d2 同面为 2，约束块从孪生配方 A 误抄",
+    "expectedOutcome": "锁位图编译通过（位图盲区），身份重放报锁位身份错绑与陈旧引用",
+    "expectedReplayProblems": ["锁位身份错绑", "重掷建议错绑", "missing-lock-cell"]
+  }
+}

@@ -7,6 +7,11 @@ import {
 } from '../src/core/index.mjs';
 import { runReference } from '../src/core/replay.mjs';
 import { buildProjectFile } from '../src/core/project.mjs';
+import {
+  createRewardPolicy, createRewardLedger, rewardStatus, redeemReward,
+  revokeRetention, nextRewardAmount,
+} from '../src/core/reward.mjs';
+import { categoryProbabilities } from '../src/core/enumerate.mjs';
 
 const PIP_LAYOUT = {
   1: [4],
@@ -100,6 +105,10 @@ export function mountCupApp(root, api) {
             <div class="lock-readout" id="lock-readout"></div>
           </section>
           <section class="panel">
+            <h2 class="panel-title">回合奖励器<span class="panel-hint">先留存兑奖，再允许撤回</span></h2>
+            <div class="reward-panel" id="reward-panel"></div>
+          </section>
+          <section class="panel">
             <h2 class="panel-title">组合判分<span class="panel-hint">分值来源写入动作日志</span></h2>
             <div class="score-grid" id="score-grid"></div>
             <div class="score-total-line"><span>当前玩家记分卡总分</span><b id="score-total">0</b></div>
@@ -130,6 +139,9 @@ export function mountCupApp(root, api) {
 
   let cup = createCup({ seed: Number(seedInput.value) || 0 });
   let currentRecordId = null;
+  const rewardPolicy = createRewardPolicy();
+  let rewardLedger = createRewardLedger(rewardPolicy);
+  const probTable = categoryProbabilities().stats;
 
   function playerName(id) {
     return cup.config.players.find((p) => p.id === id)?.name ?? id;
@@ -279,6 +291,42 @@ export function mountCupApp(root, api) {
     actionLog.scrollTop = actionLog.scrollHeight;
   }
 
+  function renderReward() {
+    const panel = $('#reward-panel');
+    const status = rewardStatus(rewardLedger, cup);
+    const ready = cup.dice.every((d) => Number.isInteger(d.face));
+    // 真实下一步奖励金额：当场按当前骰面重算 chance（演示默认组合），不使用历史缓存。
+    let quote = null;
+    if (ready) {
+      try { quote = nextRewardAmount(rewardLedger, cup, 'chance'); } catch { quote = null; }
+    }
+    const liveRedemptions = status.redemptions.filter((r) => !r.revoked);
+    panel.innerHTML = `
+      <div class="reward-grid">
+        <div class="reward-item"><span class="ledger-k">本回合资格</span><span class="ledger-v">${status.remainingGrants}/${status.granted}</span></div>
+        <div class="reward-item"><span class="ledger-k">留存锁骰格</span><span class="ledger-v">${status.lockCellCount} 枚</span></div>
+        <div class="reward-item"><span class="ledger-k">剩余重掷</span><span class="ledger-v">${status.rerollsLeft}</span></div>
+        <div class="reward-item"><span class="ledger-k">下一步奖励(chance)</span><span class="ledger-v">${quote ? quote.amount : '—'}</span></div>
+      </div>
+      <div class="reward-actions">
+        <button class="btn btn--small btn--primary" type="button" data-action="redeem-reward"
+          ${status.canRedeem ? '' : 'disabled'}>用留存骰消耗一次奖励资格</button>
+        <button class="btn btn--small btn--warn" type="button" data-action="revoke-retention"
+          ${liveRedemptions.length && status.lockCellCount ? '' : 'disabled'}>撤回保留并退回资格</button>
+      </div>
+      <div class="reward-hint" id="reward-hint">${status.canRedeem
+        ? '满足兑奖门槛：仍有资格且至少一枚锁骰格；兑奖后才允许撤回保留动作。'
+        : status.remainingGrants === 0
+          ? '本回合资格已兑完（撤回保留可退回资格）。'
+          : '须先锁定至少一枚留存骰并完成掷骰，才能消耗奖励资格。'}</div>
+      <ul class="reward-log">
+        ${status.redemptions.map((r) => `<li class="${r.revoked ? 'is-revoked' : ''}">
+          #${r.seq} 「${r.categoryId}」奖励 ${r.amount} · 留存 ${r.lockSlots.join('、')} · 兑时剩重掷 ${r.rerollsLeftAtRedeem}
+          ${r.revoked ? `· 已撤回(第${r.revokedSeq}步退回)` : ''}
+        </li>`).join('')}
+      </ul>`;
+  }
+
   function renderAll() {
     const legal = legalOptions(cup);
     renderRoundBar(legal);
@@ -286,6 +334,7 @@ export function mountCupApp(root, api) {
     renderControls(legal);
     renderLedger(legal);
     renderLockCells();
+    renderReward();
     renderScores(legal);
     renderLog();
   }
@@ -297,6 +346,7 @@ export function mountCupApp(root, api) {
     }
     const run = runReference(record.referenceInput);
     cup = run.cup;
+    rewardLedger = createRewardLedger(rewardPolicy);
     currentRecordId = record.id;
     seedInput.value = record.referenceInput.seed;
     renderRecordOptions();
@@ -318,6 +368,7 @@ export function mountCupApp(root, api) {
       const seed = Number(seedInput.value);
       if (!Number.isInteger(seed)) { api.toast('请输入整数种子', 'err'); return; }
       cup = createCup({ seed: seed >>> 0 });
+      rewardLedger = createRewardLedger(rewardPolicy);
       currentRecordId = null;
       renderRecordOptions();
       renderAll();
@@ -346,6 +397,22 @@ export function mountCupApp(root, api) {
     }
     if (action === 'import-project') {
       document.getElementById('project-file-input')?.click();
+      return;
+    }
+
+    if (action === 'redeem-reward') {
+      const res = redeemReward(rewardLedger, cup, 'chance');
+      if (!res.ok) api.toast(`兑奖未执行：${res.error}（${res.code}）`, 'err');
+      else api.toast(`已用留存骰 ${res.redemption.lockSlots.join('、')} 消耗奖励资格，获得 ${res.redemption.amount} 奖励`, 'ok');
+      renderAll();
+      return;
+    }
+    if (action === 'revoke-retention') {
+      const firstLocked = cup.locks.findIndex(Boolean);
+      const res = revokeRetention(rewardLedger, cup, firstLocked);
+      if (!res.ok) api.toast(`撤回未执行：${res.error}（${res.code}）`, 'err');
+      else api.toast(`已撤回 ${res.slotId} 的保留并解锁，奖励 ${res.refundedAmount} 资格退回（剩 ${res.grantsAfterRevoke}）`, 'warn');
+      renderAll();
       return;
     }
 
@@ -383,6 +450,8 @@ export function mountCupApp(root, api) {
 
   api.cupController = {
     getCup: () => cup,
+    getRewardLedger: () => rewardLedger,
+    getRewardStatus: () => rewardStatus(rewardLedger, cup),
     restoreRecord,
     restoreSelected: () => {
       const record = api.store.getSelected();
@@ -390,6 +459,7 @@ export function mountCupApp(root, api) {
       else api.toast('本地没有所选记录，请先导入项目文件', 'warn');
     },
     readLockCells: () => readLockedCells(cup),
+    probTable,
   };
 
   renderRecordOptions();

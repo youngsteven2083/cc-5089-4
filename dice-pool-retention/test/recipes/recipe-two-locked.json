@@ -1,0 +1,36 @@
+{
+  "schema": "dice-pool-recipe/v1",
+  "id": "recipe-two-locked",
+  "title": "只锁两颗骰：开局一对同面 2（d0、d2），重掷其余三枚",
+  "seed": 2,
+  "diceCount": 5,
+  "maxRerolls": 2,
+  "clockMode": "logical",
+  "targetCategory": "threeKind",
+  "script": [
+    { "op": "openRoll", "note": "种子 2 开局五面 [2,3,2,5,5]，d0 与 d2 同面为 2" },
+    { "op": "lock", "slot": 0, "player": "P1", "note": "按身份锁 d0，不按面值 2 笼统锁定" },
+    { "op": "lock", "slot": 2, "player": "P1", "note": "按身份锁 d2；d3、d4 虽是同面 5 但不连带锁定" },
+    { "op": "reroll", "note": "仅重掷未锁的 d1、d3、d4，用掉 1/2 次预算" },
+    { "op": "readLockedCells" }
+  ],
+  "constraint": {
+    "lockBitmap": [true, false, true, false, false],
+    "rerollUnlockedSlots": [1, 3, 4],
+    "rerollsConsumable": 1,
+    "usedRerolls": 1
+  },
+  "expect": {
+    "faces": [2, 1, 2, 2, 3],
+    "rerollsLeft": 1,
+    "lockCellFaces": [
+      { "slotId": "d0", "face": 2 },
+      { "slotId": "d2", "face": 2 }
+    ]
+  },
+  "annotation": {
+    "source": "由可重复使用骰杯 seed=2 真实重放人工标注",
+    "lockedFacesStable": "d0=2、d2=2 在重掷中点数稳定（未动骰子的点数稳定）",
+    "moved": "d1:3→1、d3:5→2、d4:5→3"
+  }
+}

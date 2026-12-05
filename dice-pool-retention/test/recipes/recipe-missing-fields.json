@@ -1,0 +1,16 @@
+{
+  "schema": "dice-pool-recipe/v1",
+  "id": "recipe-missing-fields",
+  "title": "缺字段维护起点：约束与期望块尚未按新说明补齐（核查须报缺失字段）",
+  "seed": 2,
+  "diceCount": 5,
+  "maxRerolls": 2,
+  "clockMode": "logical",
+  "script": [
+    { "op": "openRoll" },
+    { "op": "lock", "slot": 0, "player": "P1" },
+    { "op": "lock", "slot": 2, "player": "P1" },
+    { "op": "reroll" },
+    { "op": "readLockedCells" }
+  ]
+}

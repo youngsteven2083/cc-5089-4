@@ -1,0 +1,36 @@
+{
+  "schema": "dice-pool-recipe/v1",
+  "id": "recipe-stale-reference",
+  "title": "陈旧引用样例：固化的锁骰格面值与槽位已落后于真实重放（应被核查定位）",
+  "seed": 2,
+  "diceCount": 5,
+  "maxRerolls": 2,
+  "clockMode": "logical",
+  "targetCategory": "threeKind",
+  "script": [
+    { "op": "openRoll" },
+    { "op": "lock", "slot": 0, "player": "P1" },
+    { "op": "lock", "slot": 2, "player": "P1" },
+    { "op": "reroll" },
+    { "op": "readLockedCells" }
+  ],
+  "constraint": {
+    "lockBitmap": [true, false, true, false, false],
+    "rerollUnlockedSlots": [1, 3, 4],
+    "rerollsConsumable": 1,
+    "usedRerolls": 1
+  },
+  "expect": {
+    "faces": [2, 1, 2, 2, 3],
+    "rerollsLeft": 1,
+    "lockCellFaces": [
+      { "slotId": "d0", "face": 9 },
+      { "slotId": "d2", "face": 8 },
+      { "slotId": "d4", "face": 5 }
+    ]
+  },
+  "annotation": {
+    "source": "故意保留的陈旧引用：d0/d2 面值写成不存在的 9/8，且引用了根本未锁定的 d4",
+    "expectedStaleKinds": ["face-drift", "missing-lock-cell"]
+  }
+}

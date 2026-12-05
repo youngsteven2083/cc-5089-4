@@ -56,6 +56,52 @@ const mutRun = runReference(mutInput);
 const allRun = runReference(allLockedInput);
 const undoRun = runReference(undoInput);
 
+// 维护任务新增记录：可执行配方与奖励场景统一转成桌面可重放的项目记录。
+function buildMaintenanceRecords() {
+  const recipeIds = [
+    'recipe-two-locked',
+    'recipe-twin-face-A',
+    'recipe-twin-face-B',
+    'recipe-sameface-lock-A',
+    'recipe-sameface-lock-B',
+    'recipe-misbound-twin',
+    'recipe-stale-reference',
+    'recipe-missing-fields-repaired',
+  ];
+  const records = recipeIds.map((id) => {
+    const recipe = readJson(`test/recipes/${id}.json`);
+    const run = runReference(recipe);
+    return {
+      id: `rec-${id}`,
+      title: recipe.title,
+      scenario: `recipe:${id}`,
+      createdAt: new Date().toISOString(),
+      referenceInput: recipe,
+      actualLockCells: run.lockCells.map(cellBrief),
+      actualFinalFaces: run.finalFaces,
+      rng: run.rng,
+      recipeConstraint: recipe.constraint,
+      recipeExpect: recipe.expect,
+    };
+  });
+  for (const id of ['reward-history-A', 'reward-history-B']) {
+    const input = readJson(`test/reward/${id}.json`);
+    const run = runReference(input);
+    records.push({
+      id: `rec-${id}`,
+      title: input.title,
+      scenario: `reward:${id}`,
+      createdAt: new Date().toISOString(),
+      referenceInput: input,
+      actualLockCells: run.lockCells.map(cellBrief),
+      actualFinalFaces: run.finalFaces,
+      rng: run.rng,
+      rewardExpect: input.rewardExpect,
+    });
+  }
+  return records;
+}
+
 const cellBrief = (c) => ({
   slotId: c.slotId, index: c.index, lockIdentity: c.lockIdentity ?? c.slotId,
   face: c.face, ownerPlayerId: c.ownerPlayerId, ownerName: c.ownerName,
@@ -219,6 +265,7 @@ const project = buildProjectFile({
       actualFinalFaces: undoRun.finalFaces,
       eventTypes: undoRun.events.map((e) => e.type),
     },
+    ...buildMaintenanceRecords(),
   ],
 });
 writeText('project/dice-pool-retention.scenario.json', JSON.stringify(project, null, 2) + '\n');

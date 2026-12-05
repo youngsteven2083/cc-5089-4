@@ -1,0 +1,102 @@
+{
+  "schema": "dice-combo-examples/v1",
+  "title": "组合例题与概率说明：全部概率由 6^5=7776 个有序骰池穷举校正",
+  "exhaustionBasis": {
+    "diceCount": 5,
+    "faces": 6,
+    "orderedOutcomes": 7776,
+    "note": "按槽位身份 d0..d4 有序枚举，每个骰池等概率 1/7776；并列最高分不得写成唯一最高分"
+  },
+  "examples": [
+    {
+      "id": "ex-yahtzee",
+      "categoryId": "yahtzee",
+      "exampleFaces": [6, 6, 6, 6, 6],
+      "claimedTopCategory": "yahtzee",
+      "topIsUnique": true,
+      "probability": 0.000772,
+      "expectedScore": 0.0386,
+      "explanation": "五枚同面只有 6 个有序骰池（全 1 … 全 6），6/7776=0.000772；固定 50 分，期望分 50×6/7776≈0.0386。"
+    },
+    {
+      "id": "ex-full-house",
+      "categoryId": "fullHouse",
+      "exampleFaces": [2, 2, 5, 5, 5],
+      "claimedTopCategory": "fullHouse",
+      "topIsUnique": true,
+      "probability": 0.03858,
+      "expectedScore": 0.9645,
+      "explanation": "3+2 结构共 300/7776≈0.03858；固定 25 分。"
+    },
+    {
+      "id": "ex-large-straight",
+      "categoryId": "largeStraight",
+      "exampleFaces": [1, 2, 3, 4, 5],
+      "claimedTopCategory": "largeStraight",
+      "topIsUnique": true,
+      "probability": 0.030864,
+      "expectedScore": 1.2346,
+      "explanation": "两套连续五面各 5! 种排列，共 240/7776≈0.030864；固定 40 分。"
+    },
+    {
+      "id": "ex-small-straight",
+      "categoryId": "smallStraight",
+      "exampleFaces": [1, 2, 3, 4, 6],
+      "claimedTopCategory": "smallStraight",
+      "topIsUnique": true,
+      "probability": 0.154321,
+      "expectedScore": 4.6296,
+      "explanation": "含任一连续四面共 1200/7776≈0.154321；固定 30 分。"
+    },
+    {
+      "id": "ex-four-kind",
+      "categoryId": "fourKind",
+      "exampleFaces": [4, 4, 4, 4, 1],
+      "claimedTopCategory": "fourKind",
+      "topIsUnique": false,
+      "probability": 0.020062,
+      "expectedScore": 0.3511,
+      "explanation": "四同面共 156/7776≈0.020062；本例 [4,4,4,4,1] 总分 17，三条/四条/机会并列 17 分，不是唯一最高分。"
+    },
+    {
+      "id": "ex-three-kind-tie",
+      "categoryId": "threeKind",
+      "exampleFaces": [1, 1, 1, 1, 2],
+      "claimedTopCategory": "threeKind",
+      "topIsUnique": false,
+      "probability": 0.212963,
+      "expectedScore": 3.7269,
+      "explanation": "三条（含四条/五条）共 1656/7776≈0.212963；本例三条、四条、机会同为 6 分，属并列最高分。"
+    },
+    {
+      "id": "ex-chance",
+      "categoryId": "chance",
+      "exampleFaces": [1, 2, 3, 5, 6],
+      "claimedTopCategory": "chance",
+      "topIsUnique": true,
+      "probability": 1.0,
+      "expectedScore": 17.5,
+      "explanation": "机会格永远可计，命中率 7776/7776=1；单枚期望 3.5，五枚期望总分 17.5。本例 [1,2,3,5,6] 无任何顺子/同面组合，机会以 17 分单独居首；但在带组合的骰池上它常与其他组合并列最高分。"
+    },
+    {
+      "id": "ex-stale-probability",
+      "categoryId": "fullHouse",
+      "exampleFaces": [3, 3, 3, 6, 6],
+      "claimedTopCategory": "fullHouse",
+      "topIsUnique": true,
+      "probability": 0.05,
+      "expectedScore": 1.25,
+      "explanation": "【待校正】手写文档曾把满堂红概率误写为 0.05、期望分 1.25；穷举校正应为 0.038580 与 0.9645。",
+      "knownStale": true
+    }
+  ],
+  "tiedHighest": {
+    "tiedOutcomes": 1380,
+    "totalOutcomes": 7776,
+    "groups": [
+      { "winners": ["threeKind", "chance"], "count": 1230 },
+      { "winners": ["threeKind", "fourKind", "chance"], "count": 150 }
+    ],
+    "note": "1380 个有序骰池的最高分由多于一个组合并列；例题与奖励建议必须列出全部并列组合，不能只报一个。"
+  }
+}

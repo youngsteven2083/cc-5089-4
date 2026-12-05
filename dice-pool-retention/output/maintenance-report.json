@@ -1,0 +1,561 @@
+{
+  "generatedAt": "2026-12-05T09:56:40.850Z",
+  "exhaustion": {
+    "orderedOutcomes": 7776,
+    "tiedHighestOutcomes": 1380,
+    "tieGroups": [
+      {
+        "winners": [
+          "threeKind",
+          "chance"
+        ],
+        "count": 1230
+      },
+      {
+        "winners": [
+          "threeKind",
+          "fourKind",
+          "chance"
+        ],
+        "count": 150
+      }
+    ],
+    "probabilities": {
+      "ones": {
+        "hit": 4651,
+        "probability": 0.598122,
+        "expectedScore": 0.8333
+      },
+      "twos": {
+        "hit": 4651,
+        "probability": 0.598122,
+        "expectedScore": 1.6667
+      },
+      "threes": {
+        "hit": 4651,
+        "probability": 0.598122,
+        "expectedScore": 2.5
+      },
+      "fours": {
+        "hit": 4651,
+        "probability": 0.598122,
+        "expectedScore": 3.3333
+      },
+      "fives": {
+        "hit": 4651,
+        "probability": 0.598122,
+        "expectedScore": 4.1667
+      },
+      "sixes": {
+        "hit": 4651,
+        "probability": 0.598122,
+        "expectedScore": 5
+      },
+      "threeKind": {
+        "hit": 1656,
+        "probability": 0.212963,
+        "expectedScore": 3.7269
+      },
+      "fourKind": {
+        "hit": 156,
+        "probability": 0.020062,
+        "expectedScore": 0.3511
+      },
+      "fullHouse": {
+        "hit": 300,
+        "probability": 0.03858,
+        "expectedScore": 0.9645
+      },
+      "smallStraight": {
+        "hit": 1200,
+        "probability": 0.154321,
+        "expectedScore": 4.6296
+      },
+      "largeStraight": {
+        "hit": 240,
+        "probability": 0.030864,
+        "expectedScore": 1.2346
+      },
+      "yahtzee": {
+        "hit": 6,
+        "probability": 0.000772,
+        "expectedScore": 0.0386
+      },
+      "chance": {
+        "hit": 7776,
+        "probability": 1,
+        "expectedScore": 17.5
+      }
+    }
+  },
+  "comboExamples": [
+    {
+      "id": "ex-yahtzee",
+      "categoryId": "yahtzee",
+      "exampleFaces": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "exhaustive": {
+        "hit": 6,
+        "total": 7776,
+        "probability": 0.0007716049382716049,
+        "expectedScore": 0.038580246913580245
+      },
+      "topCategories": [
+        "yahtzee"
+      ],
+      "topIsUnique": true,
+      "ok": true,
+      "knownStale": false,
+      "problems": [],
+      "fixes": []
+    },
+    {
+      "id": "ex-full-house",
+      "categoryId": "fullHouse",
+      "exampleFaces": [
+        2,
+        2,
+        5,
+        5,
+        5
+      ],
+      "exhaustive": {
+        "hit": 300,
+        "total": 7776,
+        "probability": 0.038580246913580245,
+        "expectedScore": 0.9645061728395061
+      },
+      "topCategories": [
+        "fullHouse"
+      ],
+      "topIsUnique": true,
+      "ok": true,
+      "knownStale": false,
+      "problems": [],
+      "fixes": []
+    },
+    {
+      "id": "ex-large-straight",
+      "categoryId": "largeStraight",
+      "exampleFaces": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "exhaustive": {
+        "hit": 240,
+        "total": 7776,
+        "probability": 0.030864197530864196,
+        "expectedScore": 1.2345679012345678
+      },
+      "topCategories": [
+        "largeStraight"
+      ],
+      "topIsUnique": true,
+      "ok": true,
+      "knownStale": false,
+      "problems": [],
+      "fixes": []
+    },
+    {
+      "id": "ex-small-straight",
+      "categoryId": "smallStraight",
+      "exampleFaces": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "exhaustive": {
+        "hit": 1200,
+        "total": 7776,
+        "probability": 0.15432098765432098,
+        "expectedScore": 4.62962962962963
+      },
+      "topCategories": [
+        "smallStraight"
+      ],
+      "topIsUnique": true,
+      "ok": true,
+      "knownStale": false,
+      "problems": [],
+      "fixes": []
+    },
+    {
+      "id": "ex-four-kind",
+      "categoryId": "fourKind",
+      "exampleFaces": [
+        4,
+        4,
+        4,
+        4,
+        1
+      ],
+      "exhaustive": {
+        "hit": 156,
+        "total": 7776,
+        "probability": 0.020061728395061727,
+        "expectedScore": 0.35108024691358025
+      },
+      "topCategories": [
+        "threeKind",
+        "fourKind",
+        "chance"
+      ],
+      "topIsUnique": false,
+      "ok": true,
+      "knownStale": false,
+      "problems": [],
+      "fixes": []
+    },
+    {
+      "id": "ex-three-kind-tie",
+      "categoryId": "threeKind",
+      "exampleFaces": [
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "exhaustive": {
+        "hit": 1656,
+        "total": 7776,
+        "probability": 0.21296296296296297,
+        "expectedScore": 3.7268518518518516
+      },
+      "topCategories": [
+        "threeKind",
+        "fourKind",
+        "chance"
+      ],
+      "topIsUnique": false,
+      "ok": true,
+      "knownStale": false,
+      "problems": [],
+      "fixes": []
+    },
+    {
+      "id": "ex-chance",
+      "categoryId": "chance",
+      "exampleFaces": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "exhaustive": {
+        "hit": 7776,
+        "total": 7776,
+        "probability": 1,
+        "expectedScore": 17.5
+      },
+      "topCategories": [
+        "chance"
+      ],
+      "topIsUnique": true,
+      "ok": true,
+      "knownStale": false,
+      "problems": [],
+      "fixes": []
+    },
+    {
+      "id": "ex-stale-probability",
+      "categoryId": "fullHouse",
+      "exampleFaces": [
+        3,
+        3,
+        3,
+        6,
+        6
+      ],
+      "exhaustive": {
+        "hit": 300,
+        "total": 7776,
+        "probability": 0.038580246913580245,
+        "expectedScore": 0.9645061728395061
+      },
+      "topCategories": [
+        "fullHouse"
+      ],
+      "topIsUnique": true,
+      "ok": false,
+      "knownStale": true,
+      "problems": [
+        "概率陈旧：例题写 0.05，穷举校正为 0.038580（300/7776）",
+        "期望分陈旧：例题写 1.25，穷举校正为 0.9645"
+      ],
+      "fixes": [
+        {
+          "field": "probability",
+          "from": 0.05,
+          "to": 0.038580246913580245
+        },
+        {
+          "field": "expectedScore",
+          "from": 1.25,
+          "to": 0.9645061728395061
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "file": "recipe-misbound-twin.json",
+      "recipeId": "recipe-misbound-twin",
+      "ok": false,
+      "bitmapBlindSpot": true,
+      "bitmapPassed": true,
+      "replayPassed": false,
+      "staleReferences": [
+        {
+          "kind": "missing-lock-cell",
+          "ref": "d0",
+          "message": "引用的锁骰格 d0 已不存在（可能解锁动作未同步到配方）"
+        }
+      ],
+      "problems": [
+        "锁位身份错绑：重放锁定 [2]，配方位图 [0]",
+        "重掷建议错绑：重放未锁槽位 [0,1,3,4]，配方声称 [1,2,3,4]",
+        "陈旧引用：期望锁骰格 d0 在重放中不存在（[{\"slotId\":\"d2\",\"face\":2}]）",
+        "引用的锁骰格 d0 已不存在（可能解锁动作未同步到配方）"
+      ],
+      "benchmark": {
+        "iterations": 200,
+        "bitmapNsPerCheck": 4573.1,
+        "replayNsPerCheck": 63341,
+        "replayOverBitmap": 13.85,
+        "chosenStrategy": "identity-replay",
+        "choiceReason": "锁位图编译无法区分同面不同锁位的身份错绑；身份重放按 d0..d4 核验面值稳定与可消耗次数，实测虽慢一个数量级以上，小骰池单次仍为微秒级，故选其为权威核验，位图仅作快速预筛。"
+      }
+    },
+    {
+      "file": "recipe-missing-fields-repaired.json",
+      "recipeId": "recipe-missing-fields-repaired",
+      "ok": true,
+      "bitmapBlindSpot": false,
+      "bitmapPassed": true,
+      "replayPassed": true,
+      "staleReferences": [],
+      "problems": [],
+      "benchmark": {
+        "iterations": 200,
+        "bitmapNsPerCheck": 1792.3,
+        "replayNsPerCheck": 18405.6,
+        "replayOverBitmap": 10.27,
+        "chosenStrategy": "identity-replay",
+        "choiceReason": "锁位图编译无法区分同面不同锁位的身份错绑；身份重放按 d0..d4 核验面值稳定与可消耗次数，实测虽慢一个数量级以上，小骰池单次仍为微秒级，故选其为权威核验，位图仅作快速预筛。"
+      }
+    },
+    {
+      "file": "recipe-missing-fields.json",
+      "recipeId": "recipe-missing-fields",
+      "ok": false,
+      "shape": {
+        "ok": false,
+        "missingFields": [
+          "constraint",
+          "expect"
+        ],
+        "problems": [
+          "配方缺少必填字段：constraint、expect"
+        ]
+      },
+      "staleReferences": [],
+      "problems": [
+        "配方缺少必填字段：constraint、expect"
+      ]
+    },
+    {
+      "file": "recipe-sameface-lock-A.json",
+      "recipeId": "recipe-sameface-lock-A",
+      "ok": true,
+      "bitmapBlindSpot": false,
+      "bitmapPassed": true,
+      "replayPassed": true,
+      "staleReferences": [],
+      "problems": [],
+      "benchmark": {
+        "iterations": 200,
+        "bitmapNsPerCheck": 1264.6,
+        "replayNsPerCheck": 15767.5,
+        "replayOverBitmap": 12.47,
+        "chosenStrategy": "identity-replay",
+        "choiceReason": "锁位图编译无法区分同面不同锁位的身份错绑；身份重放按 d0..d4 核验面值稳定与可消耗次数，实测虽慢一个数量级以上，小骰池单次仍为微秒级，故选其为权威核验，位图仅作快速预筛。"
+      }
+    },
+    {
+      "file": "recipe-sameface-lock-B.json",
+      "recipeId": "recipe-sameface-lock-B",
+      "ok": true,
+      "bitmapBlindSpot": false,
+      "bitmapPassed": true,
+      "replayPassed": true,
+      "staleReferences": [],
+      "problems": [],
+      "benchmark": {
+        "iterations": 200,
+        "bitmapNsPerCheck": 1272.5,
+        "replayNsPerCheck": 27785.8,
+        "replayOverBitmap": 21.84,
+        "chosenStrategy": "identity-replay",
+        "choiceReason": "锁位图编译无法区分同面不同锁位的身份错绑；身份重放按 d0..d4 核验面值稳定与可消耗次数，实测虽慢一个数量级以上，小骰池单次仍为微秒级，故选其为权威核验，位图仅作快速预筛。"
+      }
+    },
+    {
+      "file": "recipe-stale-reference.json",
+      "recipeId": "recipe-stale-reference",
+      "ok": false,
+      "bitmapBlindSpot": true,
+      "bitmapPassed": true,
+      "replayPassed": false,
+      "staleReferences": [
+        {
+          "kind": "face-drift",
+          "ref": "d0",
+          "from": 9,
+          "to": 2,
+          "message": "d0 固化面值 9 已陈旧，重放实际为 2"
+        },
+        {
+          "kind": "face-drift",
+          "ref": "d2",
+          "from": 8,
+          "to": 2,
+          "message": "d2 固化面值 8 已陈旧，重放实际为 2"
+        },
+        {
+          "kind": "missing-lock-cell",
+          "ref": "d4",
+          "message": "引用的锁骰格 d4 已不存在（可能解锁动作未同步到配方）"
+        }
+      ],
+      "problems": [
+        "陈旧引用：d0 重放面值 2 与配方固化值 9 不一致",
+        "陈旧引用：d2 重放面值 2 与配方固化值 8 不一致",
+        "陈旧引用：期望锁骰格 d4 在重放中不存在（[{\"slotId\":\"d0\",\"face\":2},{\"slotId\":\"d2\",\"face\":2}]）",
+        "d0 固化面值 9 已陈旧，重放实际为 2",
+        "d2 固化面值 8 已陈旧，重放实际为 2",
+        "引用的锁骰格 d4 已不存在（可能解锁动作未同步到配方）"
+      ],
+      "benchmark": {
+        "iterations": 200,
+        "bitmapNsPerCheck": 3144.8,
+        "replayNsPerCheck": 14386.7,
+        "replayOverBitmap": 4.57,
+        "chosenStrategy": "identity-replay",
+        "choiceReason": "锁位图编译无法区分同面不同锁位的身份错绑；身份重放按 d0..d4 核验面值稳定与可消耗次数，实测虽慢一个数量级以上，小骰池单次仍为微秒级，故选其为权威核验，位图仅作快速预筛。"
+      }
+    },
+    {
+      "file": "recipe-twin-face-A.json",
+      "recipeId": "recipe-twin-face-A",
+      "ok": true,
+      "bitmapBlindSpot": false,
+      "bitmapPassed": true,
+      "replayPassed": true,
+      "staleReferences": [],
+      "problems": [],
+      "benchmark": {
+        "iterations": 200,
+        "bitmapNsPerCheck": 1855,
+        "replayNsPerCheck": 14198.8,
+        "replayOverBitmap": 7.65,
+        "chosenStrategy": "identity-replay",
+        "choiceReason": "锁位图编译无法区分同面不同锁位的身份错绑；身份重放按 d0..d4 核验面值稳定与可消耗次数，实测虽慢一个数量级以上，小骰池单次仍为微秒级，故选其为权威核验，位图仅作快速预筛。"
+      }
+    },
+    {
+      "file": "recipe-twin-face-B.json",
+      "recipeId": "recipe-twin-face-B",
+      "ok": true,
+      "bitmapBlindSpot": false,
+      "bitmapPassed": true,
+      "replayPassed": true,
+      "staleReferences": [],
+      "problems": [],
+      "benchmark": {
+        "iterations": 200,
+        "bitmapNsPerCheck": 2322.7,
+        "replayNsPerCheck": 30973.5,
+        "replayOverBitmap": 13.34,
+        "chosenStrategy": "identity-replay",
+        "choiceReason": "锁位图编译无法区分同面不同锁位的身份错绑；身份重放按 d0..d4 核验面值稳定与可消耗次数，实测虽慢一个数量级以上，小骰池单次仍为微秒级，故选其为权威核验，位图仅作快速预筛。"
+      }
+    },
+    {
+      "file": "recipe-two-locked.json",
+      "recipeId": "recipe-two-locked",
+      "ok": true,
+      "bitmapBlindSpot": false,
+      "bitmapPassed": true,
+      "replayPassed": true,
+      "staleReferences": [],
+      "problems": [],
+      "benchmark": {
+        "iterations": 200,
+        "bitmapNsPerCheck": 662.1,
+        "replayNsPerCheck": 20956.3,
+        "replayOverBitmap": 31.65,
+        "chosenStrategy": "identity-replay",
+        "choiceReason": "锁位图编译无法区分同面不同锁位的身份错绑；身份重放按 d0..d4 核验面值稳定与可消耗次数，实测虽慢一个数量级以上，小骰池单次仍为微秒级，故选其为权威核验，位图仅作快速预筛。"
+      }
+    }
+  ],
+  "twinFaceComparison": {
+    "sameFaceMultiset": true,
+    "distinctSuggestion": true,
+    "misbound": false,
+    "a": {
+      "lockedSlots": [
+        0
+      ],
+      "unlockedSlots": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "b": {
+      "lockedSlots": [
+        2
+      ],
+      "unlockedSlots": [
+        0,
+        1,
+        3,
+        4
+      ]
+    }
+  },
+  "misbindingEvidence": {
+    "recipeId": "recipe-misbound-twin",
+    "bitmapPassedButReplayFailed": true,
+    "bitmapBlindSpot": true,
+    "replayProblems": [
+      "锁位身份错绑：重放锁定 [2]，配方位图 [0]",
+      "重掷建议错绑：重放未锁槽位 [0,1,3,4]，配方声称 [1,2,3,4]",
+      "陈旧引用：期望锁骰格 d0 在重放中不存在（[{\"slotId\":\"d2\",\"face\":2}]）",
+      "引用的锁骰格 d0 已不存在（可能解锁动作未同步到配方）"
+    ]
+  },
+  "strategyBenchmark": {
+    "samples": 8,
+    "bitmapNsPerCheckAvg": 2110.9,
+    "replayNsPerCheckAvg": 25726.9,
+    "replayOverBitmapAvg": 14.45,
+    "chosenStrategy": "identity-replay",
+    "bitmapRole": "fast-pre-filter",
+    "reason": "锁位图编译无法区分同面不同锁位的身份错绑；身份重放按 d0..d4 核验面值稳定与可消耗次数，实测虽慢一个数量级以上，小骰池单次仍为微秒级，故选其为权威核验，位图仅作快速预筛。"
+  }
+}

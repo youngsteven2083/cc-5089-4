@@ -1,6 +1,6 @@
 # 锁骰格并排核对（只改可重复使用骰杯的一处输入）
 
-生成时间：2026-12-05T05:26:28.048Z
+生成时间：2026-12-05T09:56:39.055Z
 
 - 输入 A：`test/reference-input.json`，seed=20261205
 - 输入 B：`test/mutation-input.json`，seed=20261206

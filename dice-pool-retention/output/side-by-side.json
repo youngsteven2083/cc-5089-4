@@ -1,0 +1,301 @@
+{
+  "generatedAt": "2026-12-05T05:26:28.048Z",
+  "rule": "两个输入仅允许一处叶子差异；本次差异如下",
+  "leafDiffs": [
+    {
+      "path": "seed",
+      "from": 20261205,
+      "to": 20261206
+    }
+  ],
+  "inputs": {
+    "A_reference": {
+      "file": "test/reference-input.json",
+      "seed": 20261205
+    },
+    "B_single_change": {
+      "file": "test/mutation-input.json",
+      "seed": 20261206
+    }
+  },
+  "rows": [
+    {
+      "item": "唯一变更输入",
+      "A": "seed=20261205",
+      "B": "seed=20261206"
+    },
+    {
+      "item": "锁定格位（身份）",
+      "A": [
+        {
+          "slotId": "d2",
+          "index": 2,
+          "lockIdentity": "d2",
+          "face": 3,
+          "ownerPlayerId": "P1",
+          "ownerName": "玩家一",
+          "lockedSeq": 2,
+          "publicTick": 2,
+          "publicAt": "T+0002"
+        }
+      ],
+      "B": [
+        {
+          "slotId": "d2",
+          "index": 2,
+          "lockIdentity": "d2",
+          "face": 2,
+          "ownerPlayerId": "P1",
+          "ownerName": "玩家一",
+          "lockedSeq": 2,
+          "publicTick": 2,
+          "publicAt": "T+0002"
+        }
+      ]
+    },
+    {
+      "item": "所属玩家 / 公开时点",
+      "A": "玩家一 / seq2 / T+0002",
+      "B": "玩家一 / seq2 / T+0002"
+    },
+    {
+      "item": "锁骰格实际面值（JS）",
+      "A": 3,
+      "B": 2
+    },
+    {
+      "item": "锁骰格预期面值（Python 独立预言机）",
+      "A": 3,
+      "B": 2
+    },
+    {
+      "item": "开局五面",
+      "A": [
+        4,
+        6,
+        3,
+        6,
+        6
+      ],
+      "B": [
+        4,
+        6,
+        2,
+        6,
+        4
+      ]
+    },
+    {
+      "item": "重掷后五面",
+      "A": [
+        5,
+        1,
+        3,
+        4,
+        1
+      ],
+      "B": [
+        4,
+        3,
+        2,
+        4,
+        4
+      ]
+    },
+    {
+      "item": "接收重掷抽数的骰位",
+      "A": [
+        "d0",
+        "d1",
+        "d3",
+        "d4"
+      ],
+      "B": [
+        "d0",
+        "d1",
+        "d3",
+        "d4"
+      ]
+    },
+    {
+      "item": "面值实际发生变化的骰位",
+      "A": [
+        "d0:4→5",
+        "d1:6→1",
+        "d3:6→4",
+        "d4:6→1"
+      ],
+      "B": [
+        "d1:6→3",
+        "d3:6→4"
+      ]
+    },
+    {
+      "item": "RNG 终态 / 抽数",
+      "A": "483237976 / 9",
+      "B": "2668152837 / 9"
+    },
+    {
+      "item": "锁骰格逐字段匹配预言机",
+      "A": true,
+      "B": true
+    }
+  ],
+  "allLockedScenario": {
+    "input": "test/scenario-alllocked.json",
+    "expected": [
+      {
+        "slotId": "d0",
+        "index": 0,
+        "lockIdentity": "d0",
+        "face": 2,
+        "ownerPlayerId": "P1",
+        "ownerName": "玩家一",
+        "lockedSeq": 2,
+        "publicTick": 2,
+        "publicAt": "T+0002"
+      },
+      {
+        "slotId": "d1",
+        "index": 1,
+        "lockIdentity": "d1",
+        "face": 1,
+        "ownerPlayerId": "P1",
+        "ownerName": "玩家一",
+        "lockedSeq": 3,
+        "publicTick": 3,
+        "publicAt": "T+0003"
+      },
+      {
+        "slotId": "d2",
+        "index": 2,
+        "lockIdentity": "d2",
+        "face": 4,
+        "ownerPlayerId": "P1",
+        "ownerName": "玩家一",
+        "lockedSeq": 4,
+        "publicTick": 4,
+        "publicAt": "T+0004"
+      },
+      {
+        "slotId": "d3",
+        "index": 3,
+        "lockIdentity": "d3",
+        "face": 2,
+        "ownerPlayerId": "P1",
+        "ownerName": "玩家一",
+        "lockedSeq": 5,
+        "publicTick": 5,
+        "publicAt": "T+0005"
+      },
+      {
+        "slotId": "d4",
+        "index": 4,
+        "lockIdentity": "d4",
+        "face": 3,
+        "ownerPlayerId": "P1",
+        "ownerName": "玩家一",
+        "lockedSeq": 6,
+        "publicTick": 6,
+        "publicAt": "T+0006"
+      }
+    ],
+    "actual": [
+      {
+        "slotId": "d0",
+        "index": 0,
+        "lockIdentity": "d0",
+        "face": 2,
+        "ownerPlayerId": "P1",
+        "ownerName": "玩家一",
+        "lockedSeq": 2,
+        "publicTick": 2,
+        "publicAt": "T+0002"
+      },
+      {
+        "slotId": "d1",
+        "index": 1,
+        "lockIdentity": "d1",
+        "face": 1,
+        "ownerPlayerId": "P1",
+        "ownerName": "玩家一",
+        "lockedSeq": 3,
+        "publicTick": 3,
+        "publicAt": "T+0003"
+      },
+      {
+        "slotId": "d2",
+        "index": 2,
+        "lockIdentity": "d2",
+        "face": 4,
+        "ownerPlayerId": "P1",
+        "ownerName": "玩家一",
+        "lockedSeq": 4,
+        "publicTick": 4,
+        "publicAt": "T+0004"
+      },
+      {
+        "slotId": "d3",
+        "index": 3,
+        "lockIdentity": "d3",
+        "face": 2,
+        "ownerPlayerId": "P1",
+        "ownerName": "玩家一",
+        "lockedSeq": 5,
+        "publicTick": 5,
+        "publicAt": "T+0005"
+      },
+      {
+        "slotId": "d4",
+        "index": 4,
+        "lockIdentity": "d4",
+        "face": 3,
+        "ownerPlayerId": "P1",
+        "ownerName": "玩家一",
+        "lockedSeq": 6,
+        "publicTick": 6,
+        "publicAt": "T+0006"
+      }
+    ],
+    "noopEvent": "全部 5 个骰位均已锁定，仍收到重掷请求：本次为空操作，未动骰子的点数稳定（d0=2、d1=1、d2=4、d3=2、d4=3）；不抽取种子、不消耗重掷次数（剩余 2 次）。",
+    "facesStable": true
+  },
+  "undoScenario": {
+    "input": "test/scenario-undo.json",
+    "expectedFinalFaces": [
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "actualFinalFaces": [
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "eventTypes": [
+      "OPEN_ROLL",
+      "LOCK_DIE",
+      "REROLL",
+      "WAIVE_REROLL",
+      "REVOKE_WAIVE",
+      "REROLL"
+    ],
+    "finalLockCells": [
+      {
+        "slotId": "d2",
+        "index": 2,
+        "lockIdentity": "d2",
+        "face": 3,
+        "ownerPlayerId": "P1",
+        "ownerName": "玩家一",
+        "lockedSeq": 2,
+        "publicTick": 2,
+        "publicAt": "T+0002"
+      }
+    ]
+  }
+}

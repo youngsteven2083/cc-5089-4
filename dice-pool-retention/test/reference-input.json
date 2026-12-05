@@ -1,0 +1,19 @@
+{
+  "schema": "dice-cup-reference-input/v1",
+  "title": "参考场景：锁定 d2 一个骰面后重掷其余四枚",
+  "seed": 20261205,
+  "diceCount": 5,
+  "maxRerolls": 2,
+  "clockMode": "logical",
+  "players": [
+    { "id": "P1", "name": "玩家一", "color": "#38bdf8" },
+    { "id": "P2", "name": "玩家二", "color": "#fbbf24" }
+  ],
+  "initialPlayerId": "P1",
+  "script": [
+    { "op": "openRoll", "note": "种子驱动开局五连抽，d0..d4 按槽位顺序" },
+    { "op": "lock", "slot": 2, "player": "P1", "note": "按锁定身份锁定 d2，而非按面值" },
+    { "op": "reroll", "note": "仅重掷未锁的 d0,d1,d3,d4，按升序各抽一次" },
+    { "op": "readLockedCells", "note": "当场读出锁骰格" }
+  ]
+}

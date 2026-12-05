@@ -1,0 +1,22 @@
+{
+  "schema": "dice-cup-reference-input/v1",
+  "title": "附加场景：放弃最后一次重掷又反悔，复原同一轮后补掷",
+  "seed": 20261205,
+  "diceCount": 5,
+  "maxRerolls": 2,
+  "clockMode": "logical",
+  "players": [
+    { "id": "P1", "name": "玩家一", "color": "#38bdf8" },
+    { "id": "P2", "name": "玩家二", "color": "#fbbf24" }
+  ],
+  "initialPlayerId": "P1",
+  "script": [
+    { "op": "openRoll" },
+    { "op": "lock", "slot": 2, "player": "P1" },
+    { "op": "reroll", "note": "第一次重掷，用掉 1/2 次" },
+    { "op": "waive", "note": "放弃最后一次重掷，进入计分选择并留下检查点" },
+    { "op": "revoke", "note": "反悔：骰池与掷次账复原到放弃前同一轮" },
+    { "op": "reroll", "note": "复原后补做最后一次重掷" },
+    { "op": "readLockedCells" }
+  ]
+}

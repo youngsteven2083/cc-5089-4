@@ -1,0 +1,23 @@
+{
+  "schema": "dice-cup-reference-input/v1",
+  "title": "附加场景：五个骰位全锁定后仍请求重掷",
+  "seed": 42,
+  "diceCount": 5,
+  "maxRerolls": 2,
+  "clockMode": "logical",
+  "players": [
+    { "id": "P1", "name": "玩家一", "color": "#38bdf8" },
+    { "id": "P2", "name": "玩家二", "color": "#fbbf24" }
+  ],
+  "initialPlayerId": "P1",
+  "script": [
+    { "op": "openRoll" },
+    { "op": "lock", "slot": 0, "player": "P1" },
+    { "op": "lock", "slot": 1, "player": "P1" },
+    { "op": "lock", "slot": 2, "player": "P1" },
+    { "op": "lock", "slot": 3, "player": "P1" },
+    { "op": "lock", "slot": 4, "player": "P1" },
+    { "op": "reroll", "note": "全锁定仍请求重掷：预期为空操作，未动骰子的点数稳定" },
+    { "op": "readLockedCells" }
+  ]
+}

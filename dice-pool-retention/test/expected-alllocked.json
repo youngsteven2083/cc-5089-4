@@ -1,0 +1,197 @@
+{
+  "generator": "tools/oracle.py independent LCG oracle (stdlib only)",
+  "inputTitle": "附加场景：五个骰位全锁定后仍请求重掷",
+  "seed": 42,
+  "rngSpec": {
+    "algorithm": "32-bit LCG",
+    "mul": 1664525,
+    "inc": 1013904223,
+    "mod": 4294967296,
+    "faceRule": "1 + floor(state * 6 / 2^32)",
+    "drawOrder": "ascending slot index, locked slots draw nothing"
+  },
+  "opening": {
+    "states": [
+      1083814273,
+      378494188,
+      2479403867,
+      955863294,
+      1613448261
+    ],
+    "faces": [
+      2,
+      1,
+      4,
+      2,
+      3
+    ]
+  },
+  "actionTrace": [
+    {
+      "seq": 1,
+      "op": "openRoll",
+      "faces": [
+        2,
+        1,
+        4,
+        2,
+        3
+      ]
+    },
+    {
+      "seq": 2,
+      "op": "lock",
+      "slot": 0,
+      "player": "P1"
+    },
+    {
+      "seq": 3,
+      "op": "lock",
+      "slot": 1,
+      "player": "P1"
+    },
+    {
+      "seq": 4,
+      "op": "lock",
+      "slot": 2,
+      "player": "P1"
+    },
+    {
+      "seq": 5,
+      "op": "lock",
+      "slot": 3,
+      "player": "P1"
+    },
+    {
+      "seq": 6,
+      "op": "lock",
+      "slot": 4,
+      "player": "P1"
+    },
+    {
+      "seq": 7,
+      "op": "reroll",
+      "moved": [],
+      "noop": true
+    },
+    {
+      "seq": 7,
+      "op": "readLockedCells",
+      "readOnly": true
+    }
+  ],
+  "openingFaces": [
+    2,
+    1,
+    4,
+    2,
+    3
+  ],
+  "finalFaces": [
+    2,
+    1,
+    4,
+    2,
+    3
+  ],
+  "lockedCells": [
+    {
+      "slotId": "d0",
+      "index": 0,
+      "lockIdentity": "d0",
+      "face": 2,
+      "ownerPlayerId": "P1",
+      "ownerName": "玩家一",
+      "ownerColor": "#38bdf8",
+      "lockedSeq": 2,
+      "publicTick": 2,
+      "publicAt": "T+0002"
+    },
+    {
+      "slotId": "d1",
+      "index": 1,
+      "lockIdentity": "d1",
+      "face": 1,
+      "ownerPlayerId": "P1",
+      "ownerName": "玩家一",
+      "ownerColor": "#38bdf8",
+      "lockedSeq": 3,
+      "publicTick": 3,
+      "publicAt": "T+0003"
+    },
+    {
+      "slotId": "d2",
+      "index": 2,
+      "lockIdentity": "d2",
+      "face": 4,
+      "ownerPlayerId": "P1",
+      "ownerName": "玩家一",
+      "ownerColor": "#38bdf8",
+      "lockedSeq": 4,
+      "publicTick": 4,
+      "publicAt": "T+0004"
+    },
+    {
+      "slotId": "d3",
+      "index": 3,
+      "lockIdentity": "d3",
+      "face": 2,
+      "ownerPlayerId": "P1",
+      "ownerName": "玩家一",
+      "ownerColor": "#38bdf8",
+      "lockedSeq": 5,
+      "publicTick": 5,
+      "publicAt": "T+0005"
+    },
+    {
+      "slotId": "d4",
+      "index": 4,
+      "lockIdentity": "d4",
+      "face": 3,
+      "ownerPlayerId": "P1",
+      "ownerName": "玩家一",
+      "ownerColor": "#38bdf8",
+      "lockedSeq": 6,
+      "publicTick": 6,
+      "publicAt": "T+0006"
+    }
+  ],
+  "rerolledPositions": [],
+  "valueChangedSlots": [],
+  "stableLockedSlots": [
+    {
+      "slotId": "d0",
+      "index": 0,
+      "openingFace": 2,
+      "finalFace": 2
+    },
+    {
+      "slotId": "d1",
+      "index": 1,
+      "openingFace": 1,
+      "finalFace": 1
+    },
+    {
+      "slotId": "d2",
+      "index": 2,
+      "openingFace": 4,
+      "finalFace": 4
+    },
+    {
+      "slotId": "d3",
+      "index": 3,
+      "openingFace": 2,
+      "finalFace": 2
+    },
+    {
+      "slotId": "d4",
+      "index": 4,
+      "openingFace": 3,
+      "finalFace": 3
+    }
+  ],
+  "rngAfter": {
+    "state": 1613448261,
+    "draws": 5
+  }
+}

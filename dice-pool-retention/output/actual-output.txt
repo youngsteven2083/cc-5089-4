@@ -1,0 +1,313 @@
+============================================================
+ 骰池保留 · 可重复使用骰杯 —— 可执行断言与实际输出
+ 生成时间: 2026-12-05T05:26:28.085Z
+ Node: v22.23.4 | Python: Python 3.11.2
+============================================================
+
+## 1. 独立 Python 预言机输出（tools/oracle.py）
+oracle: /workspace/dice-pool-retention/test/reference-input.json -> /workspace/dice-pool-retention/test/expected-lock-cells.json
+  seed=20261205 opening=[4, 6, 3, 6, 6] final=[5, 1, 3, 4, 1]
+  lockedCells=[{"slotId": "d2", "index": 2, "lockIdentity": "d2", "face": 3, "ownerPlayerId": "P1", "ownerName": "玩家一", "ownerColor": "#38bdf8", "lockedSeq": 2, "publicTick": 2, "publicAt": "T+0002"}]
+  rngAfter={'state': 483237976, 'draws': 9}
+oracle: /workspace/dice-pool-retention/test/mutation-input.json -> /workspace/dice-pool-retention/test/expected-mutation-lock-cells.json
+  seed=20261206 opening=[4, 6, 2, 6, 4] final=[4, 3, 2, 4, 4]
+  lockedCells=[{"slotId": "d2", "index": 2, "lockIdentity": "d2", "face": 2, "ownerPlayerId": "P1", "ownerName": "玩家一", "ownerColor": "#38bdf8", "lockedSeq": 2, "publicTick": 2, "publicAt": "T+0002"}]
+  rngAfter={'state': 2668152837, 'draws': 9}
+oracle: /workspace/dice-pool-retention/test/scenario-alllocked.json -> /workspace/dice-pool-retention/test/expected-alllocked.json
+  seed=42 opening=[2, 1, 4, 2, 3] final=[2, 1, 4, 2, 3]
+  lockedCells=[{"slotId": "d0", "index": 0, "lockIdentity": "d0", "face": 2, "ownerPlayerId": "P1", "ownerName": "玩家一", "ownerColor": "#38bdf8", "lockedSeq": 2, "publicTick": 2, "publicAt": "T+0002"}, {"slotId": "d1", "index": 1, "lockIdentity": "d1", "face": 1, "ownerPlayerId": "P1", "ownerName": "玩家一", "ownerColor": "#38bdf8", "lockedSeq": 3, "publicTick": 3, "publicAt": "T+0003"}, {"slotId": "d2", "index": 2, "lockIdentity": "d2", "face": 4, "ownerPlayerId": "P1", "ownerName": "玩家一", "ownerColor": "#38bdf8", "lockedSeq": 4, "publicTick": 4, "publicAt": "T+0004"}, {"slotId": "d3", "index": 3, "lockIdentity": "d3", "face": 2, "ownerPlayerId": "P1", "ownerName": "玩家一", "ownerColor": "#38bdf8", "lockedSeq": 5, "publicTick": 5, "publicAt": "T+0005"}, {"slotId": "d4", "index": 4, "lockIdentity": "d4", "face": 3, "ownerPlayerId": "P1", "ownerName": "玩家一", "ownerColor": "#38bdf8", "lockedSeq": 6, "publicTick": 6, "publicAt": "T+0006"}]
+  rngAfter={'state': 1613448261, 'draws': 5}
+oracle: /workspace/dice-pool-retention/test/scenario-undo.json -> /workspace/dice-pool-retention/test/expected-undo.json
+  seed=20261205 opening=[4, 6, 3, 6, 6] final=[2, 2, 3, 3, 3]
+  lockedCells=[{"slotId": "d2", "index": 2, "lockIdentity": "d2", "face": 3, "ownerPlayerId": "P1", "ownerName": "玩家一", "ownerColor": "#38bdf8", "lockedSeq": 2, "publicTick": 2, "publicAt": "T+0002"}]
+  rngAfter={'state': 1756925196, 'draws': 13}
+
+## 2. 锁骰格实际输出（JS 引擎当场读出）
+--- A 参考输入 seed=20261205 ---
+actual lockCells: [
+  {
+    "slotId": "d2",
+    "index": 2,
+    "lockIdentity": "d2",
+    "face": 3,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 2,
+    "publicTick": 2,
+    "publicAt": "T+0002"
+  }
+]
+oracle lockCells: [
+  {
+    "slotId": "d2",
+    "index": 2,
+    "lockIdentity": "d2",
+    "face": 3,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 2,
+    "publicTick": 2,
+    "publicAt": "T+0002"
+  }
+]
+finalFaces: [5,1,3,4,1] | rng: {"state":483237976,"draws":9}
+
+--- B 单输入变更 seed=20261206 ---
+actual lockCells: [
+  {
+    "slotId": "d2",
+    "index": 2,
+    "lockIdentity": "d2",
+    "face": 2,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 2,
+    "publicTick": 2,
+    "publicAt": "T+0002"
+  }
+]
+oracle lockCells: [
+  {
+    "slotId": "d2",
+    "index": 2,
+    "lockIdentity": "d2",
+    "face": 2,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 2,
+    "publicTick": 2,
+    "publicAt": "T+0002"
+  }
+]
+finalFaces: [4,3,2,4,4] | rng: {"state":2668152837,"draws":9}
+
+--- C 全锁定请求重掷 seed=42 ---
+actual lockCells: [
+  {
+    "slotId": "d0",
+    "index": 0,
+    "lockIdentity": "d0",
+    "face": 2,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 2,
+    "publicTick": 2,
+    "publicAt": "T+0002"
+  },
+  {
+    "slotId": "d1",
+    "index": 1,
+    "lockIdentity": "d1",
+    "face": 1,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 3,
+    "publicTick": 3,
+    "publicAt": "T+0003"
+  },
+  {
+    "slotId": "d2",
+    "index": 2,
+    "lockIdentity": "d2",
+    "face": 4,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 4,
+    "publicTick": 4,
+    "publicAt": "T+0004"
+  },
+  {
+    "slotId": "d3",
+    "index": 3,
+    "lockIdentity": "d3",
+    "face": 2,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 5,
+    "publicTick": 5,
+    "publicAt": "T+0005"
+  },
+  {
+    "slotId": "d4",
+    "index": 4,
+    "lockIdentity": "d4",
+    "face": 3,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 6,
+    "publicTick": 6,
+    "publicAt": "T+0006"
+  }
+]
+oracle lockCells: [
+  {
+    "slotId": "d0",
+    "index": 0,
+    "lockIdentity": "d0",
+    "face": 2,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 2,
+    "publicTick": 2,
+    "publicAt": "T+0002"
+  },
+  {
+    "slotId": "d1",
+    "index": 1,
+    "lockIdentity": "d1",
+    "face": 1,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 3,
+    "publicTick": 3,
+    "publicAt": "T+0003"
+  },
+  {
+    "slotId": "d2",
+    "index": 2,
+    "lockIdentity": "d2",
+    "face": 4,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 4,
+    "publicTick": 4,
+    "publicAt": "T+0004"
+  },
+  {
+    "slotId": "d3",
+    "index": 3,
+    "lockIdentity": "d3",
+    "face": 2,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 5,
+    "publicTick": 5,
+    "publicAt": "T+0005"
+  },
+  {
+    "slotId": "d4",
+    "index": 4,
+    "lockIdentity": "d4",
+    "face": 3,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 6,
+    "publicTick": 6,
+    "publicAt": "T+0006"
+  }
+]
+finalFaces: [2,1,4,2,3] | rng: {"state":1613448261,"draws":5}
+
+--- D 放弃→反悔→补重掷 seed=20261205 ---
+actual lockCells: [
+  {
+    "slotId": "d2",
+    "index": 2,
+    "lockIdentity": "d2",
+    "face": 3,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 2,
+    "publicTick": 2,
+    "publicAt": "T+0002"
+  }
+]
+oracle lockCells: [
+  {
+    "slotId": "d2",
+    "index": 2,
+    "lockIdentity": "d2",
+    "face": 3,
+    "ownerPlayerId": "P1",
+    "ownerName": "玩家一",
+    "lockedSeq": 2,
+    "publicTick": 2,
+    "publicAt": "T+0002"
+  }
+]
+finalFaces: [2,2,3,3,3] | rng: {"state":1756925196,"draws":13}
+
+## 3. 单输入并排核对（output/side-by-side.md）
+# 锁骰格并排核对（只改可重复使用骰杯的一处输入）
+
+生成时间：2026-12-05T05:26:28.048Z
+
+- 输入 A：`test/reference-input.json`，seed=20261205
+- 输入 B：`test/mutation-input.json`，seed=20261206
+- 叶子差异（必须恰好一处）：`seed: 20261205 → 20261206`
+
+| 核对项 | A 参考输入 | B 仅改 seed |
+| --- | --- | --- |
+| 唯一变更输入 | seed=20261205 | seed=20261206 |
+| 锁定格位（身份） | `[{"slotId":"d2","index":2,"lockIdentity":"d2","face":3,"ownerPlayerId":"P1","ownerName":"玩家一","lockedSeq":2,"publicTick":2,"publicAt":"T+0002"}]` | `[{"slotId":"d2","index":2,"lockIdentity":"d2","face":2,"ownerPlayerId":"P1","ownerName":"玩家一","lockedSeq":2,"publicTick":2,"publicAt":"T+0002"}]` |
+| 所属玩家 / 公开时点 | 玩家一 / seq2 / T+0002 | 玩家一 / seq2 / T+0002 |
+| 锁骰格实际面值（JS） | 3 | 2 |
+| 锁骰格预期面值（Python 独立预言机） | 3 | 2 |
+| 开局五面 | `[4,6,3,6,6]` | `[4,6,2,6,4]` |
+| 重掷后五面 | `[5,1,3,4,1]` | `[4,3,2,4,4]` |
+| 接收重掷抽数的骰位 | `["d0","d1","d3","d4"]` | `["d0","d1","d3","d4"]` |
+| 面值实际发生变化的骰位 | `["d0:4→5","d1:6→1","d3:6→4","d4:6→1"]` | `["d1:6→3","d3:6→4"]` |
+| RNG 终态 / 抽数 | 483237976 / 9 | 2668152837 / 9 |
+| 锁骰格逐字段匹配预言机 | true | true |
+
+## 附加：全锁定仍请求重掷
+
+- 预期结论：未动骰子的点数稳定；实际五面 [2,1,4,2,3]，预言机 [2,1,4,2,3]，一致=true
+- 日志：全部 5 个骰位均已锁定，仍收到重掷请求：本次为空操作，未动骰子的点数稳定（d0=2、d1=1、d2=4、d3=2、d4=3）；不抽取种子、不消耗重掷次数（剩余 2 次）。
+
+## 附加：放弃最后一次重掷又反悔
+
+- 事件次序：OPEN_ROLL → LOCK_DIE → REROLL → WAIVE_REROLL → REVOKE_WAIVE → REROLL
+- 复原后继续最后重掷的终态：实际 [2,2,3,3,3]，预言机 [2,2,3,3,3]
+- 最终锁骰格：[{"slotId":"d2","index":2,"lockIdentity":"d2","face":3,"ownerPlayerId":"P1","ownerName":"玩家一","lockedSeq":2,"publicTick":2,"publicAt":"T+0002"}]
+
+
+## 4. 可执行断言结果（node test/assertions.mjs）
+PASS  A1 参考输入结构合法且脚本顺序为 开局→锁d2→重掷→读锁格
+PASS  A2 JS 开局五面与 Python 独立预言机逐位一致（含原始 LCG 状态）
+PASS  A3 重掷后五面与 RNG 游标（9 抽）和预言机一致
+PASS  A4 锁骰格预期值由独立 Python 另算，JS 实际输出逐字段匹配
+PASS  A5 锁定一个骰面再重掷其余：d2 点数稳定，只验证会变动的骰位 [0,1,3,4]
+PASS  A6 种子重放确定性：同输入两次重放，终态/锁格/合法选项集签名完全一致
+PASS  A7 重放每一步的合法选项集符合规则（预算/锁定/可计分组合数）
+PASS  B1 全锁定仍请求重掷：接受为空操作，未动骰子点数稳定，不扣预算不推进种子
+PASS  B2 全锁定空操作后解锁一枚再重掷：预算未被吞，只有新解锁骰位变动
+PASS  B3 项目附带的全锁定场景输入与 Python 预言机一致：五格锁骰格与稳定点数
+PASS  C1 放弃最后一次重掷后反悔：骰池与掷次账复原到同一轮
+PASS  C2 放弃期间不预掷：种子游标不动、不存在未来重掷结果
+PASS  C3 反悔后补做最后重掷，与不经放弃的直走路径结果逐位一致
+PASS  C4 撤销场景脚本（waive→revoke→补掷）终态与独立预言机一致，锁骰格仍为 d2=3
+PASS  D1 同面值双骰只锁定被点槽位身份；孪生面值槽位仍会被重掷
+PASS  D2 锁位引用支持槽位序号与 d{index} 身份字符串两种写法
+PASS  E1 判分模块独立于骰杯：13 个组合分值与来源算式正确
+PASS  E2 动作日志在轮末计分中解释每个分值来源（含锁骰格归属）
+PASS  E3 轮末同一提交同时落账保留骰面与掷次账，并轮换到下一玩家新一轮
+PASS  E4 记分卡按玩家独立：P1 已用组合在 P1 下一轮不可再选，P2 不受影响
+PASS  F1 项目文件构建与解析往返保持记录与锁骰格
+PASS  F2 记录仓库持久化：重开桌面（新仓库实例 + 同一存储）恢复所选记录并再取锁骰格
+PASS  F3 浏览器 localStorage 适配器与内存仓库行为一致
+PASS  F4 随项目保存的 project/dice-pool-retention.scenario.json 与当前引擎重放一致
+PASS  G1 变更输入与参考输入仅 seed 一个叶子不同
+PASS  G2 变更侧锁骰格符合其独立预言机，并排数据可核对
+PASS  G3 两侧锁骰格并排：同一锁定身份 d2、同一玩家/时点，面值随唯一种子输入变化
+PASS  H1 非法动作返回错误码且不改变骰池/掷次账
+PASS  H2 本轮动作日志次序连续、类型齐全、每条带来源数据
+PASS  H3 空项目仓库与损坏存储可安全初始化
+
+30/30 checks passed
+
+## 5. 产物清单
+  - test/reference-input.json OK
+  - test/mutation-input.json OK
+  - test/scenario-alllocked.json OK
+  - test/scenario-undo.json OK
+  - test/expected-lock-cells.json OK
+  - test/expected-mutation-lock-cells.json OK
+  - test/expected-alllocked.json OK
+  - test/expected-undo.json OK
+  - test/assertions.mjs OK
+  - tools/oracle.py OK
+  - output/side-by-side.json OK
+  - output/side-by-side.md OK
+  - output/canonical-trace.json OK
+  - project/dice-pool-retention.scenario.json OK

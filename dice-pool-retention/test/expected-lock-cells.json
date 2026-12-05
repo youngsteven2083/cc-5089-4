@@ -1,0 +1,176 @@
+{
+  "generator": "tools/oracle.py independent LCG oracle (stdlib only)",
+  "inputTitle": "参考场景：锁定 d2 一个骰面后重掷其余四枚",
+  "seed": 20261205,
+  "rngSpec": {
+    "algorithm": "32-bit LCG",
+    "mul": 1664525,
+    "inc": 1013904223,
+    "mod": 4294967296,
+    "faceRule": "1 + floor(state * 6 / 2^32)",
+    "drawOrder": "ascending slot index, locked slots draw nothing"
+  },
+  "opening": {
+    "states": [
+      2212948656,
+      3688562255,
+      2107135842,
+      3633213273,
+      3686338788
+    ],
+    "faces": [
+      4,
+      6,
+      3,
+      6,
+      6
+    ]
+  },
+  "actionTrace": [
+    {
+      "seq": 1,
+      "op": "openRoll",
+      "faces": [
+        4,
+        6,
+        3,
+        6,
+        6
+      ]
+    },
+    {
+      "seq": 2,
+      "op": "lock",
+      "slot": 2,
+      "player": "P1"
+    },
+    {
+      "seq": 3,
+      "op": "reroll",
+      "moved": [
+        {
+          "slotId": "d0",
+          "index": 0,
+          "from": 4,
+          "to": 5
+        },
+        {
+          "slotId": "d1",
+          "index": 1,
+          "from": 6,
+          "to": 1
+        },
+        {
+          "slotId": "d3",
+          "index": 3,
+          "from": 6,
+          "to": 4
+        },
+        {
+          "slotId": "d4",
+          "index": 4,
+          "from": 6,
+          "to": 1
+        }
+      ],
+      "noop": false
+    },
+    {
+      "seq": 3,
+      "op": "readLockedCells",
+      "readOnly": true
+    }
+  ],
+  "openingFaces": [
+    4,
+    6,
+    3,
+    6,
+    6
+  ],
+  "finalFaces": [
+    5,
+    1,
+    3,
+    4,
+    1
+  ],
+  "lockedCells": [
+    {
+      "slotId": "d2",
+      "index": 2,
+      "lockIdentity": "d2",
+      "face": 3,
+      "ownerPlayerId": "P1",
+      "ownerName": "玩家一",
+      "ownerColor": "#38bdf8",
+      "lockedSeq": 2,
+      "publicTick": 2,
+      "publicAt": "T+0002"
+    }
+  ],
+  "rerolledPositions": [
+    {
+      "slotId": "d0",
+      "index": 0,
+      "from": 4,
+      "to": 5
+    },
+    {
+      "slotId": "d1",
+      "index": 1,
+      "from": 6,
+      "to": 1
+    },
+    {
+      "slotId": "d3",
+      "index": 3,
+      "from": 6,
+      "to": 4
+    },
+    {
+      "slotId": "d4",
+      "index": 4,
+      "from": 6,
+      "to": 1
+    }
+  ],
+  "valueChangedSlots": [
+    {
+      "slotId": "d0",
+      "index": 0,
+      "from": 4,
+      "to": 5
+    },
+    {
+      "slotId": "d1",
+      "index": 1,
+      "from": 6,
+      "to": 1
+    },
+    {
+      "slotId": "d3",
+      "index": 3,
+      "from": 6,
+      "to": 4
+    },
+    {
+      "slotId": "d4",
+      "index": 4,
+      "from": 6,
+      "to": 1
+    }
+  ],
+  "stableLockedSlots": [
+    {
+      "slotId": "d2",
+      "index": 2,
+      "openingFace": 3,
+      "finalFace": 3
+    }
+  ],
+  "rngAfter": {
+    "state": 483237976,
+    "draws": 9
+  }
+}

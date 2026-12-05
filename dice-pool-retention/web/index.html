@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>骰池保留 · 虚拟桌面（可重复使用骰杯）</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="desktop" class="desktop">
+    <header id="topbar" class="topbar">
+      <div class="topbar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor"/><circle cx="8.5" cy="8.5" r="1.6" fill="#0f172a"/><circle cx="15.5" cy="15.5" r="1.6" fill="#0f172a"/><circle cx="15.5" cy="8.5" r="1.6" fill="#0f172a"/><circle cx="8.5" cy="15.5" r="1.6" fill="#0f172a"/></svg>
+        </span>
+        <span class="brand-title">骰池保留 · 虚拟桌面</span>
+      </div>
+      <div id="restore-chip" class="restore-chip" title="重开桌面后从本地项目记录恢复的所选记录">
+        <span class="chip-dot"></span><span id="restore-chip-text">正在恢复所选记录…</span>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-open-cup" class="topbar-btn" type="button">打开骰杯</button>
+        <span id="desktop-clock" class="desktop-clock">--:--:--</span>
+      </div>
+    </header>
+
+    <nav id="icon-layer" class="icon-layer" aria-label="桌面应用">
+      <button class="desktop-icon" data-app="cup" type="button">
+        <span class="icon-tile icon-tile--cup" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40">
+            <rect x="6" y="10" width="36" height="30" rx="7" fill="#e2e8f0"/>
+            <rect x="6" y="10" width="36" height="10" rx="7" fill="#94a3b8"/>
+            <circle cx="16" cy="29" r="3.2" fill="#0f172a"/>
+            <circle cx="24" cy="29" r="3.2" fill="#0f172a"/>
+            <circle cx="32" cy="29" r="3.2" fill="#0f172a"/>
+            <path d="M18 10c0-4 12-4 12 0" stroke="#cbd5e1" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="icon-label">可重复使用骰杯</span>
+      </button>
+      <button class="desktop-icon" data-app="records" type="button">
+        <span class="icon-tile icon-tile--records" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40">
+            <path d="M10 8h22l6 6v26H10z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+            <path d="M32 8v8h6" fill="none" stroke="#b45309" stroke-width="2"/>
+            <line x1="16" y1="24" x2="32" y2="24" stroke="#92400e" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="16" y1="31" x2="32" y2="31" stroke="#92400e" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="icon-label">项目记录</span>
+      </button>
+      <button class="desktop-icon" data-app="report" type="button">
+        <span class="icon-tile icon-tile--report" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="40" height="40">
+            <rect x="8" y="6" width="32" height="36" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+            <rect x="14" y="14" width="20" height="3" rx="1.5" fill="#15803d"/>
+            <rect x="14" y="22" width="20" height="3" rx="1.5" fill="#16a34a"/>
+            <rect x="14" y="30" width="12" height="3" rx="1.5" fill="#16a34a"/>
+            <path d="M30 32l3 3 6-7" fill="none" stroke="#15803d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="icon-label">断言与实际输出</span>
+      </button>
+    </nav>
+
+    <main id="window-layer" class="window-layer"></main>
+    <div id="toast-layer" class="toast-layer" aria-live="polite"></div>
+  </div>
+
+  <input id="project-file-input" type="file" accept="application/json,.json" hidden />
+  <script type="module" src="./desktop.js"></script>
+</body>
+</html>
